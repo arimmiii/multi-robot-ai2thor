@@ -1,0 +1,194 @@
+[
+  {
+    "round": 1,
+    "agents": {
+      "Alice": {
+        "message": "\"I'm gonna grab the pillow and head over to the DiningTable!\"",
+        "action": "goto_object",
+        "object": "Bowl",
+        "success": true,
+        "note": "moved_to_object"
+      },
+      "Bob": {
+        "message": "\"Hey Alice, I'm gonna grab the pillow and head to the DiningTable!\"",
+        "action": "goto_object",
+        "object": "Bowl",
+        "success": true,
+        "note": "moved_to_object"
+      }
+    },
+    "object_status": {
+      "Pillow": "free",
+      "Bowl": "free",
+      "Vase": "free"
+    }
+  },
+  {
+    "round": 2,
+    "agents": {
+      "Alice": {
+        "message": "\"I'll pick up the bowl and follow Bob with it.\"",
+        "action": "pickup",
+        "object": "Bowl",
+        "success": true,
+        "note": "picked"
+      },
+      "Bob": {
+        "message": "\"I'll grab the bowl and meet you at the DiningTable with it!\"",
+        "action": "pickup",
+        "object": "Bowl",
+        "success": false,
+        "note": "invalid"
+      }
+    },
+    "object_status": {
+      "Pillow": "free",
+      "Bowl": "held:Alice",
+      "Vase": "free"
+    }
+  },
+  {
+    "round": 3,
+    "agents": {
+      "Alice": {
+        "message": "\"I'm gonna put down the bowl and pick up that pillow, then head to the DiningTable.\"",
+        "action": "goto_table",
+        "object": "Bowl",
+        "success": true,
+        "note": "moved_to_table"
+      },
+      "Bob": {
+        "message": "\"I'm gonna grab that pillow and head to the DiningTable!\"",
+        "action": "goto_object",
+        "object": "Vase",
+        "success": true,
+        "note": "moved_to_object"
+      }
+    },
+    "object_status": {
+      "Pillow": "free",
+      "Bowl": "held:Alice",
+      "Vase": "free"
+    }
+  },
+  {
+    "round": 4,
+    "agents": {
+      "Alice": {
+        "message": "\"I'll just put this Bowl down on the table and then come get the Vase!\"",
+        "action": "put",
+        "object": "Bowl",
+        "success": true,
+        "note": "delivered"
+      },
+      "Bob": {
+        "message": "\"I'll grab the vase and meet you at the DiningTable!\"",
+        "action": "pickup",
+        "object": "Vase",
+        "success": true,
+        "note": "picked"
+      }
+    },
+    "object_status": {
+      "Pillow": "free",
+      "Bowl": "delivered",
+      "Vase": "held:Bob"
+    }
+  },
+  {
+    "round": 5,
+    "agents": {
+      "Alice": {
+        "message": "\"I'm gonna pick up that pillow and head to the DiningTable!\"",
+        "action": "goto_object",
+        "object": "Pillow",
+        "success": true,
+        "note": "moved_to_object"
+      },
+      "Bob": {
+        "message": "\"I'm gonna head over to the Pillow and grab it, so it can be carried to the DiningTable too!\"",
+        "action": "goto_table",
+        "object": "Vase",
+        "success": true,
+        "note": "moved_to_table"
+      }
+    },
+    "object_status": {
+      "Pillow": "free",
+      "Bowl": "delivered",
+      "Vase": "held:Bob"
+    }
+  },
+  {
+    "round": 6,
+    "agents": {
+      "Alice": {
+        "message": "\"I'll head to the Vase and see if I can convince Bob to let go of it so we can get it moved to the DiningTable together.\"",
+        "action": "pickup",
+        "object": "Pillow",
+        "success": true,
+        "note": "picked"
+      },
+      "Bob": {
+        "message": "\"I'll just drop off this vase at the table and then come back for something else!\"",
+        "action": "put",
+        "object": "Vase",
+        "success": true,
+        "note": "delivered"
+      }
+    },
+    "object_status": {
+      "Pillow": "held:Alice",
+      "Bowl": "delivered",
+      "Vase": "delivered"
+    }
+  },
+  {
+    "round": 7,
+    "agents": {
+      "Alice": {
+        "message": "\"I'm gonna put the pillow down and then grab that bowl I saw on the floor over there.\"",
+        "action": "goto_table",
+        "object": "Pillow",
+        "success": true,
+        "note": "moved_to_table"
+      },
+      "Bob": {
+        "message": "\"I'm gonna grab that Pillow from Alice and bring it over to the DiningTable!\"",
+        "action": "wait",
+        "object": null,
+        "success": true,
+        "note": "waited"
+      }
+    },
+    "object_status": {
+      "Pillow": "held:Alice",
+      "Bowl": "delivered",
+      "Vase": "delivered"
+    }
+  },
+  {
+    "round": 8,
+    "agents": {
+      "Alice": {
+        "message": "\"Hey Bob, I think I'll just let go of the Pillow and then pick up something else to move instead.\"",
+        "action": "put",
+        "object": "Pillow",
+        "success": true,
+        "note": "delivered"
+      },
+      "Bob": {
+        "message": "\"I'll head over to where Alice said she saw the bowl and see if I can pick it up!\"",
+        "action": "goto_object",
+        "object": null,
+        "success": false,
+        "note": "invalid"
+      }
+    },
+    "object_status": {
+      "Pillow": "delivered",
+      "Bowl": "delivered",
+      "Vase": "delivered"
+    }
+  }
+]
